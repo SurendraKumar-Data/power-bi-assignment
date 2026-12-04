@@ -1,0 +1,37 @@
+// ==========================================
+// Power BI Retail Sales & Profit Analytics
+// File: measures.dax
+// ==========================================
+
+// ------------------------------------------
+// 1. Core KPI Measures
+// ------------------------------------------
+
+Total Sales = 
+SUM ( FactSales[NetRevenue] )
+
+Total Profit = 
+SUM ( FactSales[Profit] )
+
+Profit Margin % = 
+DIVIDE ( [Total Profit], [Total Sales], 0 )
+
+Total Orders = 
+DISTINCTCOUNT ( FactSales[OrderID] )
+
+Average Order Value = 
+DIVIDE ( [Total Sales], [Total Orders], 0 )
+
+
+// ------------------------------------------
+// 2. Time Intelligence Measures
+// ------------------------------------------
+
+YTD Sales = 
+TOTALYTD ( [Total Sales], DimDate[Date] )
+
+Previous Year Sales = 
+CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+YoY Sales Growth % = 
+DIVIDE ( [Total Sales] - [Previous Year Sales], [Previous Year Sales], 0 )
